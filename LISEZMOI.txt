@@ -1,0 +1,12 @@
+Leitmotiv 4e A · version élève
+
+Tous les fichiers sont au même niveau : pas de dossier à créer.
+
+Dans le dépôt GitHub :
+1. Supprimez les anciens fichiers et dossiers (index.html, audio, video…) si besoin.
+2. Add file > Upload files : sélectionnez les 12 fichiers de ce dossier
+   (index.html, capsule.mp4 et les 9 fichiers .mp3), puis Commit changes.
+3. Attendez une à deux minutes, puis rechargez le site avec Cmd+Maj+R (Mac) ou Ctrl+F5 (PC).
+
+Paroles de « La Seine » : dans index.html, cherchez « À COMPLÉTER » et collez
+les paroles entre les accents graves ` ` de chaque ligne.

@@ -86,7 +86,7 @@ button{font:inherit;cursor:pointer}
 <section class="band" style="background:#140407;color:#fff">
  <div class="wrap">
   <h2 style="font-size:clamp(28px,3.4vw,40px)">Vidéo d’introduction : le rôle de la musique de film</h2>
-  <video class="vid" controls preload="metadata" playsinline src="video/capsule.mp4" style="max-height:70vh"></video>
+  <video class="vid" controls preload="metadata" playsinline src="capsule.mp4" style="max-height:70vh"></video>
  </div>
 </section>
 <section class="band">
@@ -224,9 +224,9 @@ const PAROLES={
  4:``, // Séance 4 : la chanson en entier
  5:``  // Séance 5 : la chanson en entier
 };
-// Lecteur audio de la chanson : indiquez le chemin du fichier, par exemple 'audio/seine.mp3'.
+// Lecteur audio de la chanson : indiquez le chemin du fichier, par exemple 'seine.mp3'.
 // Laissez '' pour ne pas afficher de lecteur.
-const AUDIO_SEINE='audio/seine.mp3';
+const AUDIO_SEINE='seine.mp3';
 /* ===================================================================== */
 const PROF=false;const $=i=>document.getElementById(i);
 const yt=q=>`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
@@ -251,7 +251,7 @@ rocky:{t:'Gonna Fly Now (Rocky)'},
 mi:{t:'Mission: Impossible'},
 shire:{t:'La Comté'},
 dwarf:{t:'Le thème des nains'}};
-const AUD=Object.fromEntries(['vador','jaws','bond','hedwig','rocky','mi','shire','dwarf'].map(k=>[k,`audio/${k}.mp3`]));
+const AUD=Object.fromEntries(['vador','jaws','bond','hedwig','rocky','mi','shire','dwarf'].map(k=>[k,`${k}.mp3`]));
 const au=k=>AUD[k]?`<div class="au"><audio controls preload="none" src="${AUD[k]}"></audio></div>`:'';
 const ILOTS=['jaws','bond','hedwig','rocky','mi','shire','dwarf'];
 
@@ -263,7 +263,7 @@ const seine=n=>`<h2>Projet musical : La Seine</h2><p class="big">${chant[n-1].sp
 const S=[
 {m:'Collectif',t:'Le modèle : la Marche impériale',s:[
 `${tag('Collectif')}<h2>Séance 1 · Le modèle</h2><p class="big">Aujourd\u2019hui, on découvre ce qu\u2019est un leitmotiv et on construit ensemble une méthode pour l\u2019analyser.</p><ul><li>Écouter attentivement un thème de film</li><li>Utiliser le bon vocabulaire</li><li>Construire une carte mentale en six branches</li></ul>`,
-`<h2>Vidéo d\u2019introduction</h2><p class="big">Le rôle de la musique de film</p><video class="vid" controls preload="metadata" playsinline src="video/capsule.mp4"></video><p>Pendant la vidéo, notez deux rôles que joue la musique dans un film.</p>`,
+`<h2>Vidéo d\u2019introduction</h2><p class="big">Le rôle de la musique de film</p><video class="vid" controls preload="metadata" playsinline src="capsule.mp4"></video><p>Pendant la vidéo, notez deux rôles que joue la musique dans un film.</p>`,
 `<h2>Fermez les yeux !</h2><p class="big">Écoutez. Qui va entrer en scène ?</p>${au('vador')}${rev('Ouvrez les yeux !','Dark Vador, dans <em>Star Wars</em>. Comment l\u2019avez-vous deviné sans voir l\u2019image ?','Clic pour « Ouvrez les yeux ! »')}`,
 `<h2>Le problème du jour</h2><p class="big">Comment la musique peut-elle se mettre au service de l\u2019image ?</p><p>Notez une hypothèse au brouillon. On y reviendra à la fin de la séquence.</p>`,
 `<h2>Un mot à connaître</h2>${rev('Leitmotiv : qu\u2019est-ce que c\u2019est ?','Un <b>thème musical court</b>, associé à <b>un personnage, un lieu, un objet ou une idée</b>, qui <b>revient</b> tout au long du film. Le mot est allemand et signifie « motif conducteur ». Richard Wagner l\u2019utilisait déjà dans ses opéras au XIXe siècle.')}`,
