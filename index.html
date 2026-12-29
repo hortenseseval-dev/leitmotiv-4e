@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leitmotiv 4e A · élève</title>
+<meta name="claude:search" content="Version élève d'une séquence d'éducation musicale de 4e sur le leitmotiv dans la musique de film. Les élèves revoient les cinq séances en diaporama, consultent le lexique, les fiches à compléter et une liste pour se préparer à l'évaluation. Allure de salle de cinéma rouge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0e);--ink:light-dark(#1b0d10,#f6eef0);--red:#7a1220;--red2:light-dark(#f7e7ea,#2a1217);--acc:light-dark(#00857f,#3fd6cc);--mute:light-dark(#6d5a5e,#c3aeb3);--line:light-dark(#ead8dc,#3a2228)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em;letter-spacing:.01em}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px max(2vw,12px);background:var(--red);color:#fff}
+.bar button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:800}
+.bar button:hover{background:rgba(255,255,255,.26)}
+.bar .t{flex:1;font-family:Anton,Impact,sans-serif;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .n{font-weight:800;opacity:.85}
+.bar svg{width:20px;height:20px;vertical-align:-4px;fill:#fff}
+</style>
+<header class="bar">
+  <button id="home" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></button>
+  <span class="t" id="bt">4e A · Musique et leitmotiv</span>
+  <span class="n" id="cnt"></span>
+  <button id="prev" aria-label="Diapositive précédente">◀</button>
+  <button id="next" aria-label="Diapositive suivante">▶</button>
+  <button id="fs">Plein écran</button>
+</header>
+
+<main id="homeView">
+<style>
+.hero{background:var(--red);color:#fff;padding-bottom:clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(36px,6vw,64px)}
+.hero p{max-width:62ch;margin:0 0 1.2em;font-size:18px;opacity:.95}
+.prob{font-size:clamp(20px,2.6vw,28px);font-weight:800;max-width:30ch}
+.strip{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:#140407;border-radius:6px;padding:26px 10px;
+ background-image:radial-gradient(circle at 50% 50%,#fff 0 4px,transparent 5px),radial-gradient(circle at 50% 50%,#fff 0 4px,transparent 5px);
+ background-size:26px 13px,26px 13px;background-repeat:repeat-x;background-position:0 6px,0 calc(100% - 6px)}
+.strip a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;margin:0 5px;min-height:190px;padding:14px;border-radius:4px;text-decoration:none;color:#1b0d10;background:#fff;transition:transform .15s}
+.strip a:hover{transform:translateY(-4px)}
+.strip b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1;color:var(--red)}
+.strip i{font-style:normal;font-weight:800;font-size:13px;padding:3px 8px;border-radius:99px;align-self:flex-start;color:#fff}
+.strip span{font-weight:700;font-size:15px;line-height:1.3}
+.m-c{background:#7a1220}.m-g{background:#00857f}.m-a{background:#1b0d10}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.gr div{padding:8px 12px;border-radius:6px;background:rgba(255,255,255,.12);font-weight:700;font-size:15px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px;background-size:26px 13px;}.strip a{min-height:140px}.gr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero">
+ <div class="wrap">
+  <h1>Musique et leitmotiv</h1>
+  <p class="prob">Comment la musique peut-elle se mettre au service de l'image ?</p>
+  <p>Retrouve ici tout ce qu'on fait en classe : les cinq séances, le vocabulaire, les fiches et de quoi te préparer à l'évaluation. Clique sur une séance pour la revoir.</p>
+  <nav class="strip" id="strip" aria-label="Séances"></nav>
+  <div class="gr"><div>Séance 1 · Je regarde faire (collectif)</div><div>Séances 2 à 4 · On fait ensemble (2 groupes)</div><div>Séance 5 · Je fais seul (évaluation)</div></div>
+ </div>
+</section>
+
+<style>
+.paroles{white-space:pre-line;font-weight:700;font-size:clamp(18px,2.4vw,28px);line-height:1.5;margin-top:16px;padding:16px 20px;border-radius:12px;background:var(--red2)}.paroles[hidden]{display:none}
+.au{display:flex;margin:12px 0}.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px}.pl>div{padding:10px 14px;border-radius:10px;background:var(--red2)}.pl b{font-size:18px}.pl .au{margin:6px 0 0}.pl .au audio{height:40px}.au audio{flex:1 1 320px;height:48px}
+.vid{display:block;width:100%;max-height:62vh;border-radius:12px;background:#000;margin:12px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.two h2{font-size:clamp(28px,3.4vw,40px);color:var(--red)}
+:root[data-theme=dark] .two h2{color:#ff8a9b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .two h2{color:#ff8a9b}}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;color:var(--acc);line-height:1}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border-radius:99px;background:var(--red2);font-weight:700;font-size:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:#140407;color:#fff">
+ <div class="wrap">
+  <h2 style="font-size:clamp(28px,3.4vw,40px)">Vidéo d’introduction : le rôle de la musique de film</h2>
+  <video class="vid" controls preload="metadata" playsinline src="video/capsule.mp4" style="max-height:70vh"></video>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Une méthode en six branches, du modèle à l'autonomie</h2>
+   <p>Chaque leitmotiv est analysé avec la même carte mentale. On la construit ensemble sur la Marche impériale. Les deux groupes l'appliquent ensuite à deux thèmes chacun, et chaque élève la refait seul sur un thème qu'il ne connaît pas.</p>
+   <ul class="steps" id="branches"></ul>
+  </div>
+  <div>
+   <h2>Projet musical : « La Seine »</h2>
+   <p>Une chanson tirée du film d'animation <em>Un monstre à Paris</em> (2011), répétée environ 10 min à chaque séance.</p>
+   <ul class="steps" id="chant"></ul>
+   <details id="parHome" hidden><summary>Les paroles</summary><div class="paroles" id="parTxt"></div></details>
+   <p><a href="https://www.youtube.com/watch?v=9Z-NbQvhzKM" target="_blank" rel="noopener">Vidéo de la chanson</a> · <a href="https://www.music-chenier.com/4eme-sequence-1" target="_blank" rel="noopener">Paroles sur le site de M. Chénier</a></p>
+   <h2 style="margin-top:1em">Compétences du cycle 4</h2>
+   <p><span class="chip">Écouter, comparer, construire une culture musicale</span><span class="chip">Échanger, partager, argumenter</span><span class="chip">Réaliser des projets musicaux d'interprétation</span></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.fiches{background:var(--red2)}
+.fiches h2{font-size:clamp(28px,3.4vw,40px)}
+details{background:var(--bg);border-radius:10px;margin:10px 0;border:1px solid var(--line)}
+summary{min-height:52px;display:flex;align-items:center;padding:10px 18px;font-weight:800;font-size:18px;cursor:pointer}
+details>div{padding:4px 18px 18px}
+.box{list-style:none;padding:0;margin:0;counter-reset:q}
+.box li{counter-increment:q;padding:10px 0;border-top:1px dashed var(--line)}
+.box li::before{content:counter(q) ". ";font-weight:800;color:var(--acc)}
+.dots{display:block;border-bottom:1px dotted var(--mute);height:1.6em}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--red);color:#fff;font-weight:800}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800}.stack td:empty{display:none}}
+</style>
+<section class="band fiches" id="fiches">
+ <div class="wrap">
+  <h2>Mes fiches</h2>
+  <details><summary>Fiche guidée d'écoute (groupes, séance 2)</summary><div id="fGuide"></div></details>
+  <details><summary>Carte mentale vierge (groupes, séance 3, et évaluation)</summary><div id="fMap"></div></details>
+  <details><summary>Grille d'évaluation de l'oral (séance 4)</summary><div id="fOral"></div></details>
+  <details><summary>Sujet d'évaluation en autonomie (séance 5)</summary><div id="fEval"></div></details>
+ </div>
+</section>
+<style>
+dl{margin:0}dt{font-weight:800;margin-top:10px}dd{margin:0 0 6px;color:var(--mute)}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:17px;cursor:pointer}
+.ck input{width:24px;height:24px;flex:none;accent-color:var(--acc);margin-top:2px}
+.nt{border-top:1px solid var(--line);padding:16px 0}.nt h3{font-size:24px;color:var(--acc)}
+.nt table{margin:8px 0}.nt td:first-child{white-space:nowrap;font-weight:800;width:6em}
+#dlg{position:fixed;inset:60px 0 0 auto;width:min(480px,100%);z-index:6;background:var(--bg);border-left:4px solid var(--red);overflow:auto;padding:18px 20px;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+#dlg[hidden]{display:none}#dlg .x{float:right;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:800}
+</style>
+<section class="band" id="ecoutes">
+ <div class="wrap">
+  <h2 style="font-size:clamp(28px,3.4vw,40px)">Réécouter les leitmotivs</h2>
+  <p>Un extrait de 20 secondes de chaque thème étudié en classe, pour réviser. Le thème de l’évaluation restera une surprise.</p>
+  <div class="pl" id="plHome"></div>
+ </div>
+</section>
+<section class="band" id="revise">
+ <div class="wrap two">
+  <div>
+   <h2>Je me prépare à l’évaluation</h2>
+   <p>Coche ce que tu sais faire. Ce que tu coches reste enregistré sur cet appareil.</p>
+   <div id="check"></div>
+  </div>
+  <div>
+   <h2>Les mots à connaître</h2>
+   <dl id="lex"></dl>
+  </div>
+ </div>
+</section>
+</main>
+
+
+<style>
+#deckView{display:none;height:calc(100dvh - 60px)}
+body.deck #homeView{display:none}body.deck #deckView{display:block}
+.deck{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,4vw,56px) max(5vw,16px)}
+.sl>div{max-width:1100px;margin:auto}
+.sl h2{font-size:clamp(32px,5vw,56px);color:var(--red)}
+:root[data-theme=dark] .sl h2{color:#ff8a9b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sl h2{color:#ff8a9b}}
+.sl p,.sl li{font-size:clamp(18px,2.1vw,24px)}
+.sl .tag{display:inline-block;padding:4px 12px;border-radius:99px;color:#fff;font-weight:800;font-size:15px;margin-bottom:14px}
+.big{font-size:clamp(24px,3.4vw,40px)!important;font-weight:800;line-height:1.25}
+.rev{display:block;width:100%;text-align:left;margin:12px 0;padding:16px 20px;border-radius:12px;border:2px dashed var(--acc);background:transparent;color:var(--ink);font-size:clamp(18px,2.1vw,24px)}
+.rev .q{font-weight:800}.rev .a{display:none}
+.rev .h{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.rev.open{border-style:solid;background:var(--red2)}.rev.open .a{display:block;margin-top:8px}.rev.open .h{display:none}
+.ls{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:99px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none}
+:root[data-theme=dark] .ls{color:#08201f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ls{color:#08201f}}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0;padding:14px 18px;border-radius:12px;background:var(--red);color:#fff}
+.timer output{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,7vw,72px);line-height:1;min-width:3.2ch}
+.timer button,.act{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#fff;color:var(--red);font-weight:800}
+.act{background:var(--acc);color:#fff}
+.timer.done{background:#1b0d10}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.cols>div{padding:14px 16px;border-radius:10px;background:var(--red2)}
+.cols b{display:block;font-size:19px}
+.out{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.out li{padding:12px 16px;border-radius:10px;background:var(--red2);font-size:19px!important}
+.out li b{color:var(--acc)}
+</style>
+<style>
+.mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0;position:relative}
+.mm .c{grid-column:2;grid-row:2;display:grid;place-items:center;text-align:center;padding:18px;border-radius:50%;aspect-ratio:1.6;background:var(--red);color:#fff;font-family:Anton,Impact,sans-serif;font-size:clamp(18px,2.4vw,28px);line-height:1.1}
+.mm button{text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--acc);background:var(--bg);color:var(--ink);font-size:16px}
+.mm button b{display:block;color:var(--acc);font-size:18px}
+.mm button .a{display:none;font-weight:700}
+.mm button.open{background:var(--red2)}.mm button.open .a{display:block;margin-top:6px}.mm button.open .h{display:none}
+.mm .h{font-size:14px;color:var(--mute)}
+.mm .blank{display:block;height:4.5em;border-bottom:1px dotted var(--mute)}
+.mm>:nth-child(2){grid-area:1/1}.mm>:nth-child(3){grid-area:1/2}.mm>:nth-child(4){grid-area:1/3}.mm>:nth-child(5){grid-area:2/1}.mm>:nth-child(6){grid-area:2/3}.mm>:nth-child(7){grid-area:3/2}
+@media(max-width:640px){.mm{grid-template-columns:minmax(0,1fr)}.mm>*{grid-area:auto!important}.mm .c{aspect-ratio:auto;border-radius:12px}}
+</style>
+<section id="deckView" aria-label="Séance projetée"><div class="deck" id="deck" tabindex="0"></div></section>
+
+<script>
+{
+/* =====================================================================
+   À COMPLÉTER : PAROLES ET AUDIO DE « LA SEINE »
+   Collez les paroles entre les deux accents graves ` ` de chaque ligne.
+   Les retours à la ligne sont conservés. Laissez vide pour ne rien afficher.
+   (Si le texte contient un accent grave ` ou la suite ${, faites-les précéder de \ .)
+   ===================================================================== */
+const PAROLES={
+ 1:``, // Séance 1 : couplet 1
+ 2:``, // Séance 2 : refrain
+ 3:``, // Séance 3 : couplet 2 et pont
+ 4:``, // Séance 4 : la chanson en entier
+ 5:``  // Séance 5 : la chanson en entier
+};
+// Lecteur audio de la chanson : indiquez le chemin du fichier, par exemple 'audio/seine.mp3'.
+// Laissez '' pour ne pas afficher de lecteur.
+const AUDIO_SEINE='audio/seine.mp3';
+/* ===================================================================== */
+const PROF=false;const $=i=>document.getElementById(i);
+const yt=q=>`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+const ls=(q,l)=>`<a class="ls" href="${yt(q)}" target="_blank" rel="noopener">▶ ${l||'Écouter / regarder'}</a>`;
+const rev=(q,a,h)=>`<button class="rev" aria-expanded="false"><span class="q">${q}</span><span class="h">${h||'Clic pour révéler'}</span><span class="a">${a}</span></button>`;
+const timer=m=>!PROF?`<p class="note">Durée : ${m} min</p>`:`<div class="timer" data-min="${m}"><output>${m}:00</output><button data-a="go">Démarrer</button><button data-a="reset">Remettre à ${m} min</button></div>`;
+const tag=(m)=>`<span class="tag ${m==='Collectif'?'m-c':m==='Autonomie'?'m-a':'m-g'}">${m}</span>`;
+
+const B=[['id','Identité','Film, année, compositeur, à qui ou à quoi le thème est associé'],
+['tim','Timbres','Familles d\u2019instruments, solistes, registre grave ou aigu'],
+['mel','Mélodie et rythme','Motif court répété ? ostinato ? marche ? mesure ?'],
+['tem','Tempo et nuances','Lent, modéré, rapide ; piano, forte, crescendo'],
+['mode','Mode','Majeur (lumineux) ou mineur (sombre)'],
+['car','Caractère et image','Émotion ressentie, ce que la musique dit du personnage']];
+
+const T={
+vador:{t:'La Marche impériale',id:'Star Wars : L\u2019Empire contre-attaque (1980), John Williams. Thème de Dark Vador et de l\u2019Empire.',tim:'Cuivres puissants (trompettes, trombones, cors, tuba), cordes, timbales et caisse claire.',mel:'Une marche militaire : motif court répété, rythmes pointés, pulsation à 4 temps très marquée.',tem:'Tempo modéré, régulier comme un pas de soldat ; nuances fortes (f, ff).',mode:'Mineur.',car:'Menaçant, autoritaire, puissant. La musique annonce Dark Vador avant même qu\u2019on le voie.',q:'Star Wars Imperial March John Williams'},
+jaws:{t:'Les Dents de la mer'},
+bond:{t:'James Bond Theme'},
+hedwig:{t:'Hedwig\u2019s Theme'},
+rocky:{t:'Gonna Fly Now (Rocky)'},
+mi:{t:'Mission: Impossible'},
+shire:{t:'La Comté'},
+dwarf:{t:'Le thème des nains'}};
+const AUD=Object.fromEntries(['vador','jaws','bond','hedwig','rocky','mi','shire','dwarf'].map(k=>[k,`audio/${k}.mp3`]));
+const au=k=>AUD[k]?`<div class="au"><audio controls preload="none" src="${AUD[k]}"></audio></div>`:'';
+const ILOTS=['jaws','bond','hedwig','rocky','mi','shire','dwarf'];
+
+const mmap=(k,blank)=>{const th=T[k];return `<div class="mm"><div class="c">${blank?'Titre du thème :':th.t}</div>${B.map(b=>blank?`<button disabled><b>${b[1]}</b><span class="h">${b[2]}</span><span class="blank"></span></button>`:`<button aria-expanded="false"><b>${b[1]}</b><span class="h">${b[2]}</span><span class="a">${th[b[0]]}</span></button>`).join('')}</div>`};
+
+const chant=['Séance 1 : écoute de la chanson, échauffement, couplet 1','Séance 2 : le refrain, justesse et respiration','Séance 3 : couplet 2 et pont (« tu tu tu »)','Séance 4 : la chanson en entier, nuances et départs','Séance 5 : interprétation finale, enregistrement possible'];
+const seine=n=>`<h2>Projet musical : La Seine</h2><p class="big">${chant[n-1].split(' : ')[1]}</p><p>Un monstre à Paris (2011). Environ 10 minutes en classe. Ici, un extrait de 20 secondes.</p>${AUDIO_SEINE?`<div class="au"><audio controls preload="none" src="${AUDIO_SEINE}"></audio></div>`:''}<a class="ls" href="https://www.youtube.com/watch?v=9Z-NbQvhzKM" target="_blank" rel="noopener">▶ Vidéo de la chanson</a><div class="paroles" data-n="${n}"></div>`;
+
+const S=[
+{m:'Collectif',t:'Le modèle : la Marche impériale',s:[
+`${tag('Collectif')}<h2>Séance 1 · Le modèle</h2><p class="big">Aujourd\u2019hui, on découvre ce qu\u2019est un leitmotiv et on construit ensemble une méthode pour l\u2019analyser.</p><ul><li>Écouter attentivement un thème de film</li><li>Utiliser le bon vocabulaire</li><li>Construire une carte mentale en six branches</li></ul>`,
+`<h2>Vidéo d\u2019introduction</h2><p class="big">Le rôle de la musique de film</p><video class="vid" controls preload="metadata" playsinline src="video/capsule.mp4"></video><p>Pendant la vidéo, notez deux rôles que joue la musique dans un film.</p>`,
+`<h2>Fermez les yeux !</h2><p class="big">Écoutez. Qui va entrer en scène ?</p>${au('vador')}${rev('Ouvrez les yeux !','Dark Vador, dans <em>Star Wars</em>. Comment l\u2019avez-vous deviné sans voir l\u2019image ?','Clic pour « Ouvrez les yeux ! »')}`,
+`<h2>Le problème du jour</h2><p class="big">Comment la musique peut-elle se mettre au service de l\u2019image ?</p><p>Notez une hypothèse au brouillon. On y reviendra à la fin de la séquence.</p>`,
+`<h2>Un mot à connaître</h2>${rev('Leitmotiv : qu\u2019est-ce que c\u2019est ?','Un <b>thème musical court</b>, associé à <b>un personnage, un lieu, un objet ou une idée</b>, qui <b>revient</b> tout au long du film. Le mot est allemand et signifie « motif conducteur ». Richard Wagner l\u2019utilisait déjà dans ses opéras au XIXe siècle.')}`,
+`<h2>Écoute 1 · Les timbres</h2><p class="big">Quelles familles d\u2019instruments entendez-vous ?</p>${au('vador')}${rev('Réponse',T.vador.tim)}${rev('Pourquoi ces instruments ?','Les cuivres sont puissants et brillants : ils évoquent l\u2019armée, la force, la fanfare militaire.')}`,
+`<h2>Écoute 2 · Mélodie, rythme, tempo</h2><p class="big">Sur quoi pourrait-on marcher ? À quelle vitesse ?</p>${au('vador')}${rev('Mélodie et rythme',T.vador.mel)}${rev('Tempo et nuances',T.vador.tem)}`,
+`<h2>Écoute 3 · Le mode</h2><p class="big">Lumineux ou sombre ?</p>${au('vador')}${rev('Mode',T.vador.mode+' Le mode mineur donne une couleur sombre et inquiétante.')}${rev('Caractère',T.vador.car)}`,
+`<h2>Notre carte mentale</h2><p>Cliquez sur chaque branche pour la compléter ensemble. Recopiez-la dans votre cahier au fur et à mesure.</p>${mmap('vador')}`,
+`<h2>Musique et image</h2><p class="big">Que fait la musique pour le film ?</p>${rev('Réponse','Elle <b>présente le personnage</b> (puissant, menaçant), elle <b>annonce son arrivée</b> avant qu\u2019on le voie et elle <b>fait ressentir</b> la peur au spectateur.')}`,
+seine(1),
+`<h2>Ce que je retiens</h2><p class="big">Un leitmotiv = un thème court qui revient pour représenter quelqu\u2019un ou quelque chose.</p><p>Pour l\u2019analyser, j\u2019utilise toujours les six mêmes branches : identité, timbres, mélodie et rythme, tempo et nuances, mode, caractère et image. La prochaine fois, c\u2019est votre groupe qui analysera son propre leitmotiv.</p>`]},
+{m:'Groupes',t:'Deux groupes, deux leitmotivs',s:[
+`${tag('Groupes · guidé')}<h2>Séance 2 · En groupes, avec une fiche guidée</h2><p class="big">Deux groupes : le groupe A (4 élèves) et le groupe B (3 élèves). Chaque groupe analyse un premier leitmotiv avec une fiche de questions.</p><p>Rappel de la méthode : identité, timbres, mélodie et rythme, tempo et nuances, mode, caractère et image.</p>`,
+`<h2>Les thèmes de chaque groupe</h2>${PROF?`<p>Chaque groupe reçoit deux thèmes : le 1er aujourd\u2019hui avec la fiche guidée, le 2e en séance 3, sans fiche. Les trois thèmes restants seront écoutés en classe entière en séance 4.</p><button class="act" id="draw">Tirer au sort</button>`:`<p>Chaque groupe étudie deux thèmes parmi ceux-ci. Le professeur t\u2019indique ceux de ton groupe.</p>`}<div class="asg"></div>`,
+`<h2>Les rôles dans le groupe</h2><div class="cols"><div><b>Responsable de l\u2019écoute</b>Lance et relance l\u2019extrait.</div><div><b>Secrétaire</b>Écrit les réponses du groupe.</div><div><b>Maître du temps et du calme</b>Surveille le minuteur et le volume sonore.</div><div><b>Porte-parole</b>Lance la présentation orale.</div></div><p>Dans le groupe de 3, le maître du temps est aussi porte-parole. Les rôles changent en séance 3.</p>`,
+...(PROF?[plist()]:[]),
+`<h2>Au travail</h2><ul><li>Écoutez votre 1er extrait au moins trois fois.</li><li>Répondez à la fiche guidée, une question après l\u2019autre.</li><li>Mettez-vous d\u2019accord avant d\u2019écrire.</li></ul>${timer(25)}`,
+`<h2>Coup de pouce · les mots du caractère</h2><p class="big">menaçant · héroïque · mystérieux · angoissant · triomphant · élégant · paisible · solennel · joyeux · nostalgique · majestueux · malicieux</p>${rev('Coup de pouce · majeur ou mineur ?','Majeur : couleur plutôt lumineuse, joyeuse. Mineur : couleur plutôt sombre, triste ou inquiétante. Fredonnez la mélodie : sonne-t-elle « clair » ou « sombre » ?')}`,
+seine(2),
+`<h2>Bilan rapide</h2><p class="big">Chaque groupe donne un mot pour le caractère de son thème, et l\u2019instrument le plus important.</p><p>Gardez la fiche : la prochaine fois, vous la transformerez en carte mentale, puis vous analyserez un 2e thème sans fiche.</p>`]},
+{m:'Groupes',t:'Cartes mentales et 2e thème',s:[
+`${tag('Groupes · moins guidé')}<h2>Séance 3 · Deux cartes mentales par groupe</h2><p class="big">D\u2019abord, la carte mentale du 1er thème à partir de votre fiche. Ensuite, un 2e thème analysé directement en carte mentale, sans fiche.</p>`,
+`<h2>L\u2019expérience du son coupé</h2><p class="big">On regarde une scène deux fois : sans le son, puis avec la musique.</p>${ls('Jaws first attack scene','Scène des Dents de la mer')}${rev('Qu\u2019est-ce qui change ?','Sans musique, on voit une baignade tranquille. Avec la musique, on a peur : la musique <b>crée l\u2019émotion</b> et <b>annonce le danger</b> que l\u2019image ne montre pas encore.')}`,
+`<h2>Une carte mentale réussie, c\u2019est…</h2><ul><li>le titre du thème et le film au centre</li><li>les six branches, toutes complétées</li><li>des mots-clés plutôt que des phrases</li><li>au moins trois mots de vocabulaire musical</li><li>une couleur par branche, et un dessin ou un symbole</li></ul>`,
+`<h2>Étape 1 · La carte du 1er thème</h2><p>Recopiez les réponses de la fiche en mots-clés sur la feuille A3. Changez de rôles.</p>${timer(10)}`,
+...(PROF?[plist()]:[]),
+`<h2>Étape 2 · Le 2e thème, sans fiche</h2><p class="big">Écoutez trois fois et construisez directement la carte mentale.</p><p>Seul coup de pouce : les six branches et la banque de mots.</p>${timer(17)}`,
+`<h2>Préparer l\u2019oral</h2><p class="big">Chaque groupe présente ses deux thèmes, trois minutes par thème, et tout le monde parle.</p><ul><li>Qui présente quelles branches ?</li><li>Quel passage de chaque extrait allez-vous faire écouter ?</li><li>Quelle phrase pour répondre au problème : que fait cette musique pour l\u2019image ?</li></ul>${timer(6)}`,
+seine(3)]},
+{m:'Groupes',t:'Présentations et synthèse',s:[
+`${tag('Groupes · oral')}<h2>Séance 4 · Les groupes présentent</h2><p class="big">Quatre présentations de trois minutes, en alternant les groupes. Le groupe qui écoute co-évalue.</p>`,
+`<h2>Programme des présentations</h2><div class="prog"></div>${timer(3)}`,
+...(PROF?[plist()]:[]),
+`<h2>Pendant que l\u2019autre groupe présente</h2><p class="big">Complétez le tableau : thème · instrument clé · mode · caractère.</p><p>Notez aussi une chose réussie et un conseil pour le groupe qui présente.</p>`,
+`<h2>Les thèmes restants, en classe entière</h2><p class="big">On écoute ensemble les trois derniers thèmes. Pour chacun, la classe trouve à l\u2019oral un instrument clé, le mode et le caractère.</p><div class="bonus"></div>`,
+`<h2>Réponse au problème</h2><p class="big">Comment la musique se met-elle au service de l\u2019image ?</p>${rev('1. Elle identifie','Un leitmotiv représente un personnage, un lieu ou une idée : on le reconnaît sans le voir.')}${rev('2. Elle fait ressentir','Timbres, tempo, nuances et mode créent l\u2019émotion : peur, joie, mystère, triomphe…')}${rev('3. Elle annonce','Elle prévient le spectateur de ce qui va arriver (le requin, Dark Vador).')}${rev('4. Elle relie','En revenant tout au long du film, le leitmotiv donne une unité à l\u2019histoire.')}`,
+`<h2>La prochaine fois : évaluation</h2><p class="big">Seul, sur un leitmotiv que vous ne connaissez pas.</p><ul><li>Une carte mentale en six branches</li><li>Quelques questions de cours : leitmotiv, vocabulaire, lien musique et image</li></ul><p>Révisez votre carte mentale de la séance 1 et le vocabulaire.</p>`,
+seine(4)]},
+{m:'Autonomie',t:'Évaluation en autonomie',s:[
+`${tag('Autonomie')}<h2>Séance 5 · Évaluation</h2><p class="big">Vous êtes seuls, sans fiche guidée. Vous savez faire : c\u2019est la même méthode qu\u2019en séance 1.</p><ul><li>Partie A : carte mentale du thème (12 points)</li><li>Partie B : questions (8 points)</li></ul>`,
+`<h2>Le thème mystère</h2><p class="big">Un leitmotiv que nous n\u2019avons pas étudié. L\u2019extrait passera trois fois.</p><p>Le professeur lance l\u2019extrait.</p>`,
+`<h2>Le temps de l\u2019évaluation</h2><div class="cols"><div><b>0 min</b>Écoute 1 : on écoute sans écrire.</div><div><b>10 min</b>Écoute 2 : on vérifie timbres et mode.</div><div><b>20 min</b>Écoute 3 : on complète ce qui manque.</div><div><b>35 min</b>On relit et on rend la copie.</div></div>${timer(35)}`,
+
+seine(5),
+`<h2>Fin de la séquence</h2><p class="big">Vous savez maintenant reconnaître et analyser un leitmotiv, et expliquer comment la musique se met au service de l\u2019image.</p>`]}];
+
+/* accueil */
+$('strip').innerHTML=S.map((x,i)=>`<a href="#seance-${i+1}"><b>S${i+1}</b><i class="${x.m==='Collectif'?'m-c':x.m==='Autonomie'?'m-a':'m-g'}">${x.m}</i><span>${x.t}</span></a>`).join('');
+$('branches').innerHTML=B.map((b,i)=>`<li><b>${i+1}</b><span><strong>${b[1]}</strong> · ${b[2]}</span></li>`).join('');
+{const t=(PAROLES[4]||'').trim();if(t){$('parTxt').textContent=t;$('parHome').hidden=false}}
+$('plHome').innerHTML=['vador',...ILOTS].map(k=>`<div><b>${T[k].t}</b>${au(k)}</div>`).join('');
+$('chant').innerHTML=chant.map((c,i)=>`<li><b>${i+1}</b><span>${c.split(' : ')[1]}</span></li>`).join('');
+
+const cb='☐';
+$('fGuide').innerHTML=`<p><strong>Groupe ☐ A ☐ B · Thème :</strong> ……………………… · Écoutez au moins trois fois.</p><ol class="box" style="padding:0">
+<li>Film, année et compositeur : <span class="dots"></span></li>
+<li>À qui ou à quoi ce thème est-il associé ? <span class="dots"></span></li>
+<li>Familles d\u2019instruments : ${cb} cordes ${cb} bois ${cb} cuivres ${cb} percussions ${cb} claviers ${cb} voix ${cb} instruments électriques. Instrument le plus important : <span class="dots"></span></li>
+<li>Le thème est ${cb} court et répété ${cb} long, sans répétition. Entendez-vous un ostinato ? ${cb} oui ${cb} non</li>
+<li>Tempo : ${cb} lent ${cb} modéré ${cb} rapide. Il ${cb} reste stable ${cb} accélère ${cb} ralentit</li>
+<li>Nuances : ${cb} piano ${cb} forte ${cb} crescendo ${cb} decrescendo</li>
+<li>Mode : ${cb} majeur (lumineux) ${cb} mineur (sombre)</li>
+<li>Trois adjectifs pour le caractère : <span class="dots"></span></li>
+<li>Que nous apprend la musique sur le personnage ou la scène ? <span class="dots"></span><span class="dots"></span></li></ol>`;
+$('fMap').innerHTML=`<p>À reproduire sur une feuille A3. Une couleur par branche, des mots-clés, un dessin.</p>${mmap('vador',true)}`;
+const oral=[['Contenu','Les six branches sont présentes et justes','4'],['Vocabulaire','Les mots musicaux sont précis (timbres, ostinato, mode…)','2'],['Écoute','Le groupe fait entendre un passage choisi et le commente','1'],['Lien image','Le groupe explique ce que la musique apporte au film','1'],['Expression','On parle fort, clairement, en regardant la classe','1'],['Coopération','Chaque membre prend la parole','1']];
+$('fOral').innerHTML=`<table class="stack"><thead><tr><th>Critère</th><th>Ce qu\u2019on attend</th><th>Points</th><th>Note</th></tr></thead><tbody>${oral.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>/ ${r[2]}</td><td></td></tr>`).join('')}<tr><td><strong>Total</strong></td><td></td><td>/ 10</td><td></td></tr></tbody></table><p class="note">Co-évaluation par l\u2019autre groupe : une réussite et un conseil, sur le tableau de la séance 4.</p>`;
+$('fEval').innerHTML=`<p><strong>Nom, prénom :</strong> ……………………… · 35 min · trois écoutes</p><p><strong>Partie A · Carte mentale (12 points, 2 par branche).</strong> Construis la carte mentale du thème entendu avec les six branches : identité, timbres, mélodie et rythme, tempo et nuances, mode, caractère et image.</p><p><strong>Partie B · Questions (8 points)</strong></p><ol class="box" style="padding:0">
+<li>Qu\u2019est-ce qu\u2019un leitmotiv ? (2 pts) <span class="dots"></span><span class="dots"></span></li>
+<li>Cite un autre leitmotiv étudié en classe et le personnage, le lieu ou l\u2019idée qu\u2019il représente. (1 pt) <span class="dots"></span></li>
+<li>Relie chaque mot à sa définition. (2 pts) Ostinato · Crescendo · Mode mineur · Timbre <br>→ la couleur propre d\u2019un instrument · un motif répété sans arrêt · le son devient de plus en plus fort · une couleur sombre</li>
+<li>Explique en trois phrases comment la musique de cet extrait se met au service de l\u2019image. (3 pts) <span class="dots"></span><span class="dots"></span><span class="dots"></span></li></ol>`;
+for(const c of document.querySelectorAll('.stack td:not([data-l])')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}
+
+
+const fill=()=>{
+ document.querySelectorAll('.paroles').forEach(el=>{const t=(PAROLES[el.dataset.n]||'').trim();el.textContent=t;el.hidden=!t});
+ document.querySelectorAll('.asg').forEach(el=>{el.innerHTML=`<div class="pl">${ILOTS.map(k=>`<div><b>${T[k].t}</b>${au(k)}</div>`).join('')}</div>`});
+ document.querySelectorAll('.prog').forEach(el=>{el.innerHTML=`<ul class="out">${['Groupe A · 1er thème','Groupe B · 1er thème','Groupe A · 2e thème','Groupe B · 2e thème'].map((p,i)=>`<li><b>${i+1}</b> · ${p}</li>`).join('')}</ul>`});
+ document.querySelectorAll('.bonus').forEach(el=>{el.innerHTML='<p>Les trois thèmes qu\u2019aucun groupe n\u2019a étudiés.</p>'});
+};
+/* diaporama */
+const deck=$('deck');let cur=-1;
+const idx=()=>Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));
+const upd=()=>{document.querySelectorAll('.sl video,.sl audio').forEach(v=>{if([...deck.children].indexOf(v.closest('.sl'))!==idx())v.pause()});$('cnt').textContent=cur<0?'':`${idx()+1} / ${S[cur].s.length}`};
+const go=d=>{if(cur<0)return;const i=Math.min(S[cur].s.length-1,Math.max(0,idx()+d));deck.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+const route=()=>{const m=/^#seance-([1-5])$/.exec(location.hash);
+ if(m){cur=+m[1]-1;document.body.classList.add('deck');$('bt').textContent=`Séance ${cur+1} · ${S[cur].t}`;
+  deck.innerHTML=S[cur].s.map(h=>`<article class="sl"><div>${h}</div></article>`).join('');fill();deck.scrollLeft=0;deck.focus({preventScroll:true});}
+ else{cur=-1;document.body.classList.remove('deck');$('bt').textContent='4e A · Musique et leitmotiv';deck.innerHTML='';}
+ upd()};
+deck.addEventListener('scroll',upd,{passive:true});
+addEventListener('hashchange',route);
+$('home').onclick=()=>{location.hash='accueil';scrollTo(0,0)};
+$('prev').onclick=()=>cur<0?null:go(-1);
+$('next').onclick=()=>{if(cur<0){location.hash='seance-1';return}go(1)};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const timers=new Map();
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.rev,.mm button');
+ if(r&&!r.disabled){r.classList.toggle('open');r.setAttribute('aria-expanded',r.classList.contains('open'));return}
+ 
+ const b=e.target.closest('.timer button');if(!b)return;
+ const box=b.parentElement,out=box.querySelector('output'),min=+box.dataset.min;
+ let st=timers.get(box)||{left:min*60,id:0};timers.set(box,st);
+ const show=()=>{out.textContent=`${Math.floor(st.left/60)}:${String(st.left%60).padStart(2,'0')}`};
+ if(b.dataset.a==='reset'){clearInterval(st.id);st.id=0;st.left=min*60;box.classList.remove('done');box.querySelector('[data-a=go]').textContent='Démarrer';show();return}
+ if(st.id){clearInterval(st.id);st.id=0;b.textContent='Reprendre';return}
+ if(st.left<=0)return;
+ b.textContent='Pause';
+ st.id=setInterval(()=>{st.left--;show();if(st.left<=0){clearInterval(st.id);st.id=0;box.classList.add('done');out.textContent='Terminé';b.textContent='Démarrer'}},1000);
+});
+
+const LX=[['Leitmotiv','Thème musical court associé à un personnage, un lieu, un objet ou une idée, qui revient dans le film.'],['Timbre','La couleur propre d\u2019un instrument ou d\u2019une voix.'],['Motif','Petit groupe de notes reconnaissable.'],['Ostinato','Motif répété sans arrêt.'],['Tempo','La vitesse de la musique : lent, modéré, rapide.'],['Accelerando','Le tempo devient de plus en plus rapide.'],['Nuances','Le volume : piano (doux), forte (fort).'],['Crescendo / decrescendo','De plus en plus fort / de plus en plus doux.'],['Mode majeur / mineur','Couleur plutôt lumineuse / plutôt sombre.'],['Registre','Grave ou aigu.'],['Célesta','Clavier aux sons de clochettes (Harry Potter).']];
+$('lex').innerHTML=LX.map(l=>`<dt>${l[0]}</dt><dd>${l[1]}</dd>`).join('');
+const CK=['Je sais définir un leitmotiv.','Je connais les six branches de la carte mentale.','Je reconnais les familles d\u2019instruments : cordes, bois, cuivres, percussions.','Je distingue le mode majeur du mode mineur.','Je sais utiliser ostinato, crescendo, accelerando et timbre.','Je cite au moins deux leitmotivs étudiés et ce qu\u2019ils représentent.','Je sais expliquer comment la musique se met au service de l\u2019image.'];
+let got={};try{got=JSON.parse(localStorage.getItem('lm4e-ck')||'{}')}catch(e){}
+$('check').innerHTML=CK.map((c,i)=>`<label class="ck"><input type="checkbox" id="ck${i}" ${got[i]?'checked':''}><span>${c}</span></label>`).join('');
+$('check').addEventListener('change',e=>{got[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem('lm4e-ck',JSON.stringify(got))}catch(x){}});
+route();
+}
+</script>
+</body>
+</html>
